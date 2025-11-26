@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏯 名古屋．金澤．白川鄉．高山 五日遊</title>
+    <style>
+        /* CSS 樣式開始 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 {
+            color: #4a4a4a;
+            text-align: center;
+            border-bottom: 3px solid #ff6347; /* 番茄紅強調色 */
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .day-card {
+            background-color: #fff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 8px solid #ff6347; /* 左側強調色 */
+        }
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .day-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #38761d; /* 森林綠 for Day Title */
+            margin-bottom: 10px;
+        }
+        .day-summary {
+            color: #777;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            padding-top: 0;
+        }
+        .details.active {
+            max-height: 1000px; /* 足够容納內容的高度 */
+            padding-top: 15px;
+        }
+        .detail-item {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .detail-item span:first-child {
+            font-weight: bold;
+            color: #ff6347; /* 番茄紅 for Time */
+            flex-basis: 70px; /* 時間欄位固定寬度 */
+            min-width: 70px;
+        }
+        .detail-item span:nth-child(2) {
+            flex-grow: 1;
+            padding-left: 10px;
+        }
+        .note {
+            font-style: italic;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 10px;
+            padding-left: 10px;
+            border-left: 3px solid #eee;
+        }
+        /* CSS 樣式結束 */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏯 名古屋．金澤．白川鄉．高山 五日遊</h1>
+
+        <div class="day-card" onclick="toggleDetails('day1')">
+            <div class="day-title">🍀 DAY 1 (12/13 六) - 名古屋 > 金澤</div>
+            <div class="day-summary">亮點：名古屋車站血拼 🛍️ (巨大炸蝦/矢場丼)、高速巴士夜奔金澤</div>
+            <div id="day1-details" class="details">
+                <div class="detail-item"><span>06:00</span><span>🏠 出發 (桃機 T1)</span></div>
+                <div class="detail-item"><span>08:45</span><span>✈️ IT206 飛往名古屋 (訂位代號 D45D4C)</span></div>
+                <div class="detail-item"><span>13:37</span><span>🚄 機場線 (至名古屋車站)</span></div>
+                <div class="detail-item"><span>14:30</span><span>🍱 午餐 Time (巨大炸蝦/矢場丼/HARBS 任選)</span></div>
+                <div class="detail-item"><span>15:30</span><span>🛍️ 名古屋車站血拼 (Gate Tower、寄放行李、SNOOPY、HARBS)</span></div>
+                <div class="detail-item"><span>19:00</span><span>🚌 高速巴士 (名鐵名古屋站出發，預計搭乘 4 小時)</span></div>
+                <div class="detail-item"><span>23:30</span><span>🏨 MYSTAYS 金澤城堡酒店 (兩晚，別館 2F 可泡湯)</span></div>
+            </div>
+        </div>
+
+        <div class="day-card" onclick="toggleDetails('day2')">
+            <div class="day-title">🍀 DAY 2 (12/14 日) - 金澤</div>
+            <div class="day-summary">亮點：近江町市場海鮮 🐠、長町武家屋敷跡、金沢城/兼六園、東茶屋街</div>
+            <div id="day2-details" class="details">
+                <div class="detail-item"><span>10:00</span><span>🐠 近江町市場 (海鮮、炸肉餅)</span></div>
+                <div class="detail-item"><span>12:30</span><span>🏘️ 長町武家屋敷跡 (步行/公車約 15 分鐘)</span></div>
+                <div class="detail-item"><span>13:50</span><span>🏯 金沢城公園、兼六園</span></div>
+                <div class="detail-item"><span>16:00</span><span>🍵 東茶屋街 (17:00 前：金澤布丁本舖)</span></div>
+                <div class="detail-item"><span>18:00</span><span>🍱 金澤車站百番街 (20:00 石川屋本舗琥珀糖)</span></div>
+            </div>
+        </div>
+
+        <div class="day-card" onclick="toggleDetails('day3')">
+            <div class="day-title">🍀 DAY 3 (12/15 一) - 白川鄉 > 高山</div>
+            <div class="day-summary">亮點：白川鄉合掌村 🏘️、高山老街、SNOOPY茶屋、飛驒和牛晚餐 🥩</div>
+            <div id="day3-details" class="details">
+                <div class="detail-item"><span>08:00</span><span>🚌 高速巴士 (金澤車站出發)</span></div>
+                <div class="detail-item"><span>09:15</span><span>🏘️ 白川鄉 (寄放行李 500/1000円、展望台接駁車 300円*2)</span></div>
+                <div class="detail-item"><span>11:00</span><span>🫘 古屋咖啡館 落人 (咖哩飯套餐/紅豆湯)</span></div>
+                <div class="detail-item"><span>13:25</span><span>🏃🏻‍♀️ 高山健走行程 (高山老街、櫻山八幡宮、日枝神社)</span></div>
+                <div class="detail-item"><span>17:30</span><span>🍵 SNOOPY茶屋 / 飛驒 特牛 壽司專賣店</span></div>
+                <div class="detail-item"><span>19:00</span><span>🏪 超市 + 拿行李 (JR 車站)</span></div>
+                <div class="detail-item"><span>20:30</span><span>🏨 回民宿 (煮和牛！)</span></div>
+            </div>
+        </div>
+        
+        <div class="day-card" onclick="toggleDetails('day4')">
+            <div class="day-title">🍀 DAY 4 (12/16 二) - 高山 > 名古屋</div>
+            <div class="day-summary">亮點：宮川朝市飯糰布丁、名古屋威斯特酒店 Check-in、世界の山將雞翅 🍗</div>
+            <div id="day4-details" class="details">
+                <div class="detail-item"><span>08:00</span><span>🏞️ 宮川朝市 (是好日飯糰、布丁、章魚燒)</span></div>
+                <div class="detail-item"><span>09:45</span><span>🚌 高速巴士 (回名古屋)</span></div>
+                <div class="detail-item"><span>12:45</span><span>🏯 抵達名古屋 (搭地鐵櫻通線至久屋大通)</span></div>
+                <div class="detail-item"><span>13:20</span><span>🏨 名古屋錦威斯特酒店 (放行李)</span></div>
+                <div class="detail-item"><span>14:00</span><span>🛍️ 購物逛街 (PARCO 寶可夢、Kiddy Land、Uniqlo/GU/3coins)</span></div>
+                <div class="detail-item"><span>晚餐</span><span>🍱 世界的山將 (手羽先)</span></div>
+                <div class="detail-item"><span>晚上</span><span>🏪 堂吉訶德</span></div>
+            </div>
+        </div>
+
+        <div class="day-card" onclick="toggleDetails('day5')">
+            <div class="day-title">🍀 DAY 5 (12/17 三) - 名古屋 > 桃園</div>
+            <div class="day-summary">亮點：天然酵母吐司 🍞、清洲城 🏯、大須商店街、中部機場返台</div>
+            <div id="day5-details" class="details">
+                <div class="detail-item"><span>07:50</span><span>🍞 天然酵母の食パン専門店 (步行/公車)</span></div>
+                <div class="detail-item"><span>10:30</span><span>🏯 清洲城 (地鐵至新清洲，步行 15 分鐘)</span></div>
+                <div class="detail-item"><span>13:00</span><span>🍽️ 大須商店街 (地鐵 1 小時)</span></div>
+                <div class="detail-item"><span>17:00</span><span>🏨 飯店拿行李</span></div>
+                <div class="detail-item"><span>18:20</span><span>🛫 中部機場第二航廈 (地鐵 1 小時)</span></div>
+                <div class="detail-item"><span>21:15</span><span>✈️ IT209 返程</span></div>
+                <div class="detail-item"><span>23:50</span><span>🛬 桃園機場</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript 程式碼開始
+        function toggleDetails(dayId) {
+            const detailsElement = document.getElementById(dayId + '-details');
+            detailsElement.classList.toggle('active');
+        }
+        // 預設展開第一天的行程
+        document.addEventListener('DOMContentLoaded', (event) => {
+            toggleDetails('day1');
+        });
+        // JavaScript 程式碼結束
+    </script>
+</body>
+</html>
